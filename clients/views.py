@@ -69,4 +69,6 @@ def supprimer_client(request, id):
     return render(request, 'clients/supprimer.html', {
         'client': client
     })
-
+@user_passes_test(est_admin, login_url='/accounts/login/')
+def supprimer_client(request, id):
+    ...  # votre code existant, inchangé
