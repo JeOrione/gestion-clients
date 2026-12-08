@@ -2,7 +2,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Client
 from .forms import ClientForm
+from django.contrib.auth.decorators import user_passes_test
 
+def est_admin(user):
+    return user.is_authenticated and user.is_superuser
 
 def liste_clients(request):
     recherche = request.GET.get('q', '')
