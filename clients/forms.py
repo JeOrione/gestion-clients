@@ -9,7 +9,7 @@ class ClientForm(forms.ModelForm):
         widget=forms.TextInput(attrs={
             'type': 'tel',
             'inputmode': 'numeric',
-            'placeholder': '034 12 345 67',
+            'placeholder': 'XXX XX XX XX',
         }),
     )
 
