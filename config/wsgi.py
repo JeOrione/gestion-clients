@@ -8,7 +8,6 @@ application = get_wsgi_application()
 
 call_command('migrate', interactive=False)
 
-# Création automatique de l'admin
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
@@ -16,11 +15,14 @@ admin_email = os.environ.get('ADMIN_EMAIL')
 admin_pass = os.environ.get('ADMIN_PASSWORD')
 
 if admin_email and admin_pass:
-    if not User.objects.filter(username=admin_email).exists():
-        User.objects.create_superuser(
-            username=admin_email,
-            email=admin_email,
-            password=admin_pass,
-        )
+    user, created = User.objects.get_or_create(
+        username=admin_email,
+        defaults={'email': admin_email},
+    )
+    user.email = admin_email
+    user.is_staff = True
+    user.is_superuser = True
+    user.set_password(admin_pass)
+    user.save()
 
 app = application
