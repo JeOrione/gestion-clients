@@ -1,22 +1,22 @@
-
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import user_passes_test
+from django.db.models import Q
+
 from .models import Client
 from .forms import ClientForm
-from django.contrib.auth.decorators import user_passes_test
+
 
 def est_admin(user):
     return user.is_authenticated and user.is_superuser
 
+
 def liste_clients(request):
     recherche = request.GET.get('q', '')
-
     clients = Client.objects.all().order_by('-date_creation')
 
     if recherche:
         clients = clients.filter(
-            nom__icontains=recherche
-        ) | clients.filter(
-            prenom__icontains=recherche
+            Q(nom__icontains=recherche) | Q(prenom__icontains=recherche)
         )
 
     return render(request, 'clients/liste.html', {
@@ -59,6 +59,7 @@ def modifier_client(request, id):
     })
 
 
+@user_passes_test(est_admin, login_url='/accounts/login/')
 def supprimer_client(request, id):
     client = get_object_or_404(Client, id=id)
 
@@ -69,6 +70,3 @@ def supprimer_client(request, id):
     return render(request, 'clients/supprimer.html', {
         'client': client
     })
-@user_passes_test(est_admin, login_url='/accounts/login/')
-def supprimer_client(request, id):
-    ...  # votre code existant, inchangé
