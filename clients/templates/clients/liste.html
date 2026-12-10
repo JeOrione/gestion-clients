@@ -1,0 +1,109 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des clients</title>
+    <link rel="stylesheet" href="{% static 'clients/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Tableau de bord</h1>
+        <p>Bienvenue dans votre application de gestion des clients.</p>
+    </div>
+        <div style="text-align: right; margin-bottom: 10px;">
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">
+                Déconnexion ({{ user.username }})
+            </button>
+        </form>
+        {% else %}
+        <a href="{% url 'login' %}" class="btn btn-primary">Connexion admin</a>
+        {% endif %}
+    </div>
+
+    <div class="card">
+
+        <h2>Liste des clients</h2>
+
+        <a href="{% url 'ajouter_client' %}"
+           class="btn btn-primary">
+            + Ajouter un client
+        </a>
+
+        <br><br>
+
+        <form method="GET" class="search-form">
+            <input type="text"
+                   name="q"
+                   placeholder="Rechercher un client..."
+                   value="{{ recherche }}">
+
+            <button type="submit" class="btn btn-primary">
+                Rechercher
+            </button>
+        </form>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Téléphone</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for client in clients %}
+                    <tr>
+                        <td>{{ client.nom }}</td>
+                        <td>{{ client.prenom }}</td>
+                        <td>{{ client.telephone }}</td>
+                        <td>{{ client.email }}</td>
+
+                        <td>
+                            <div class="actions">
+                                <a href="{% url 'modifier_client' client.id %}"
+                                   class="btn btn-edit">
+                                    Modifier
+                                </a>
+                                                                {% if user.is_superuser %}
+                                <a href="{% url 'supprimer_client' client.id %}"
+                                   class="btn btn-delete">
+                                    Supprimer
+                                </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">Aucun client enregistré.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Application de gestion des clients © 2026
+    </div>
+
+</div>
+
+</body>
+</html>
+

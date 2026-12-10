@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titre }} | Gestion Clients</title>
+    <link rel="stylesheet" href="{% static 'clients/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Gestion des clients</h1>
+        <p>Administration et suivi des clients</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ titre }}</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in formulaire %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p style="color:red">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">
+                Enregistrer
+            </button>
+
+            <a href="{% url 'liste_clients' %}"
+               class="btn btn-back">
+                Retour à la liste
+            </a>
+        </form>
+    </div>
+
+    <div class="footer">
+        Application de gestion des clients
+    </div>
+
+</div>
+
+</body>
+</html>
+

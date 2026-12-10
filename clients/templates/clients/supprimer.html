@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supprimer un client</title>
+    <link rel="stylesheet" href="{% static 'clients/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Gestion des clients</h1>
+    </div>
+
+    <div class="card">
+        <h2>Confirmer la suppression</h2>
+
+        <p>
+            Voulez-vous vraiment supprimer
+            <strong>{{ client.nom }} {{ client.prenom }}</strong> ?
+        </p>
+
+        <br>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-delete">
+                Oui, supprimer
+            </button>
+
+            <a href="{% url 'liste_clients' %}"
+               class="btn btn-back">
+                Annuler
+            </a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+
